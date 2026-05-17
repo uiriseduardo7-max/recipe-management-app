@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Gestão de Receitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gestão de Receitas</h1>
+        <h2>Login</h2>
+        {{#erro}}
+            <p class="erro">{{erro}}</p>
+        {{/erro}}
+        <form action="/login" method="POST">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+            <label>Password:</label>
+            <input type="password" name="password" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <p><a href="/registar">Criar conta</a> | <a href="/receitas">Ver receitas sem login</a></p>
+    </div>
+</body>
+</html>

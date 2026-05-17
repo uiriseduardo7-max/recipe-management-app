@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Receita - Gestão de Receitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/receitas">Voltar às Receitas</a>
+        <span>Olá, {{user.nome}}!</span>
+        <a href="/logout">Sair</a>
+    </div>
+
+    <div class="container">
+        <h1>Editar Receita</h1>
+        <form action="/receitas/editar/{{receita.id}}" method="POST">
+            <label>Nome da Receita:</label>
+            <input type="text" name="nome" value="{{receita.nome}}" required>
+
+            <label>Autor:</label>
+            <input type="text" name="autor" value="{{receita.autor}}" required>
+
+            <label>Categoria:</label>
+            <select name="categoria_id" required>
+                {{#categorias}}
+                    <option value="{{id}}">{{nome}}</option>
+                {{/categorias}}
+            </select>
+
+            <label>Dificuldade:</label>
+            <select name="dificuldade" required>
+                <option value="Fácil">Fácil</option>
+                <option value="Médio">Médio</option>
+                <option value="Difícil">Difícil</option>
+            </select>
+
+            <label>Tempo (minutos):</label>
+            <input type="number" name="tempo" value="{{receita.tempo}}" required>
+
+            <label>Custo (EUR):</label>
+            <input type="number" name="custo" step="0.01" value="{{receita.custo}}" required>
+
+            <label>Ingredientes:</label>
+            <textarea name="ingredientes" rows="4" required>{{receita.ingredientes}}</textarea>
+
+            <label>Descrição da Preparação:</label>
+            <textarea name="descricao" rows="6" required>{{receita.descricao}}</textarea>
+
+            <button type="submit">Guardar Alterações</button>
+        </form>
+    </div>
+</body>
+</html>

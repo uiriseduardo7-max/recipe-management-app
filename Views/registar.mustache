@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registar - Gestão de Receitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Criar Conta</h1>
+        {{#erro}}
+            <p class="erro">{{erro}}</p>
+        {{/erro}}
+        <form action="/registar" method="POST">
+            <label>Nome:</label>
+            <input type="text" name="nome" required>
+            <label>Username:</label>
+            <input type="text" name="username" required>
+            <label>Password:</label>
+            <input type="password" name="password" required>
+            <button type="submit">Registar</button>
+        </form>
+        <p><a href="/login">Já tenho conta</a></p>
+    </div>
+</body>
+</html>

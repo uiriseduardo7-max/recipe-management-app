@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{receita.nome}} - Gestão de Receitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/receitas">Voltar às Receitas</a>
+        {{#user}}
+            <a href="/receitas/editar/{{receita.id}}">Editar</a>
+            <span>Olá, {{nome}}!</span>
+            <a href="/logout">Sair</a>
+        {{/user}}
+    </div>
+
+    <div class="container">
+        <h1>{{receita.nome}}</h1>
+        <div class="detalhe">
+            <p><strong>Autor:</strong> {{receita.autor}}</p>
+            <p><strong>Categoria:</strong> {{receita.categoria_nome}}</p>
+            <p><strong>Dificuldade:</strong> {{receita.dificuldade}}</p>
+            <p><strong>Tempo:</strong> {{receita.tempo}} minutos</p>
+            <p><strong>Custo:</strong> {{receita.custo}} EUR</p>
+            <h2>Ingredientes</h2>
+            <p>{{receita.ingredientes}}</p>
+            <h2>Preparação</h2>
+            <p>{{receita.descricao}}</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Receitas - Gestão de Receitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/receitas">Receitas</a>
+        {{#user}}
+            <a href="/receitas/nova">Nova Receita</a>
+            <span>Olá, {{nome}}!</span>
+            <a href="/logout">Sair</a>
+        {{/user}}
+        {{^user}}
+            <a href="/login">Login</a>
+        {{/user}}
+    </div>
+
+    <div class="container">
+        <h1>Receitas</h1>
+
+        <div id="receita-externa">
+            <button onclick="carregarReceitaExterna()">Sugestão de Receita (API Externa)</button>
+            <div id="resultado-externo"></div>
+        </div>
+
+        <div class="receitas-grid">
+            {{#receitas}}
+            <div class="receita-card">
+                <h3><a href="/receitas/ver/{{id}}">{{nome}}</a></h3>
+                <p><strong>Autor:</strong> {{autor}}</p>
+                <p><strong>Categoria:</strong> {{categoria_nome}}</p>
+                <p><strong>Dificuldade:</strong> {{dificuldade}}</p>
+                <p><strong>Tempo:</strong> {{tempo}} min | <strong>Custo:</strong> {{custo}} EUR</p>
+                {{#isAdmin}}
+                    <a href="/receitas/editar/{{id}}" class="btn">Editar</a>
+                    <a href="/receitas/apagar/{{id}}" class="btn btn-apagar" onclick="return confirm('Tem a certeza?')">Apagar</a>
+                {{/isAdmin}}
+            </div>
+            {{/receitas}}
+        </div>
+    </div>
+
+    <script>
+        function carregarReceitaExterna() {
+            let xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    let data = JSON.parse(this.responseText);
+                    if (data.meals && data.meals.length > 0) {
+                        let meal = data.meals[0];
+                        document.getElementById("resultado-externo").innerHTML =
+                            "<div class='receita-card'>" +
+                            "<h3>" + meal.strMeal + "</h3>" +
+                            "<img src='" + meal.strMealThumb + "' width='200'>" +
+                            "<p><strong>Categoria:</strong> " + meal.strCategory + "</p>" +
+                            "<p><strong>Origem:</strong> " + meal.strArea + "</p>" +
+                            "</div>";
+                    }
+                }
+            };
+            xhttp.open("GET", "/api/externa/random", true);
+            xhttp.send();
+        }
+    </script>
+</body>
+</html>

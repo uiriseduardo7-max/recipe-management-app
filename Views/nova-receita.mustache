@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Receita - Gestão de Receitas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/receitas">Voltar às Receitas</a>
+        <span>Olá, {{user.nome}}!</span>
+        <a href="/logout">Sair</a>
+    </div>
+
+    <div class="container">
+        <h1>Nova Receita</h1>
+        <form action="/receitas/nova" method="POST">
+            <label>Nome da Receita:</label>
+            <input type="text" name="nome" required>
+
+            <label>Autor:</label>
+            <input type="text" name="autor" required>
+
+            <label>Categoria:</label>
+            <select name="categoria_id" required>
+                {{#categorias}}
+                    <option value="{{id}}">{{nome}}</option>
+                {{/categorias}}
+            </select>
+
+            <label>Dificuldade:</label>
+            <select name="dificuldade" required>
+                <option value="Fácil">Fácil</option>
+                <option value="Médio">Médio</option>
+                <option value="Difícil">Difícil</option>
+            </select>
+
+            <label>Tempo (minutos):</label>
+            <input type="number" name="tempo" required>
+
+            <label>Custo (EUR):</label>
+            <input type="number" name="custo" step="0.01" required>
+
+            <label>Ingredientes:</label>
+            <textarea name="ingredientes" rows="4" required></textarea>
+
+            <label>Descrição da Preparação:</label>
+            <textarea name="descricao" rows="6" required></textarea>
+
+            <button type="submit">Criar Receita</button>
+        </form>
+    </div>
+</body>
+</html>
